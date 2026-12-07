@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="도안비엔비부동산">
 <meta property="og:title" content="도안비엔비부동산 | 대표공인중개사 장혜선">
 <meta property="og:description" content="도안신도시 단지별 블로그·유튜브 영상, 드론 조망 서비스, 찾아오시는 길을 한 곳에서. 010-2056-7970">
-<meta property="og:image" id="ogImage" content="https://doanbnb.netlify.app/og-landing.jpg">
+<meta property="og:image" id="ogImage" content="https://doanbnb.netlify.app/og-main.jpg">
 <meta property="og:url" id="ogUrl" content="https://doanbnb.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="대전 서구 도안동 도안비엔비부동산(대표 공인중개사 장혜선). 힐스테이트 도안리버파크, 도안푸르지오 디아델, 도안자이 센텀리체 등 도안신도시 아파트·분양권 전문 중개. 010-2056-7970">
@@ -1261,10 +1261,10 @@
     closeOverlay('adminOverlay');
 
     dataScript.textContent = JSON.stringify(data, null, 2);
-    // 블로그·카톡 링크 미리보기(오픈그래프)용 주소: 같은 폴더의 og-landing.jpg
+    // 블로그·카톡 링크 미리보기(오픈그래프)용 주소: 같은 폴더의 og-main.jpg
     var site = /^https?:\/\//i.test(data.links.site || '') ? data.links.site : '';
     document.getElementById('ogUrl').setAttribute('content', site ? site + '/' : '');
-    document.getElementById('ogImage').setAttribute('content', site ? site + '/og-landing.jpg' : '');
+    document.getElementById('ogImage').setAttribute('content', site ? site + '/og-main.jpg' : '');
     var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
     var blob = new Blob([html], {type:'text/html;charset=utf-8'});
     var a = document.createElement('a');
