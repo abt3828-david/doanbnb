@@ -84,7 +84,7 @@
     main{max-width:960px;grid-template-columns:1fr 1fr;gap:18px;}
   }
   @media (min-width:1080px){
-    main{max-width:1240px;grid-template-columns:1fr 1fr 1fr;}
+    main{max-width:1040px;gap:22px;}
   }
   .card{
     background:#fff;
@@ -115,7 +115,7 @@
   /* ---- 드론 조망 서비스 ---- */
   .drone-wrap{max-width:480px;margin:0 auto;padding:0 16px 40px;}
   @media (min-width:768px){ .drone-wrap{max-width:960px;} }
-  @media (min-width:1080px){ .drone-wrap{max-width:1240px;} }
+  @media (min-width:1080px){ .drone-wrap{max-width:1040px;} }
   .drone{
     display:grid;grid-template-columns:1fr;
     background:#111d38;border-radius:16px;overflow:hidden;
@@ -188,17 +188,6 @@
   }
   .channel-link::after{content:"›";margin-left:auto;color:#b5ad9f;font-size:18px;line-height:1;}
   .tree-wrap{margin-top:16px;}
-  /* 3열: 제목 없이 2열 유튜브 트리와 같은 높이에서 이어지게 */
-  .cont-spacer{display:none;}
-  .card.cont > .tree-wrap{margin-top:0;}
-  @media (min-width:1080px){
-    .cont-spacer{display:block;visibility:hidden;margin-bottom:2px;}
-  }
-  /* 휴대폰(1열): 유튜브 카드와 3열 카드를 한 장처럼 붙임 */
-  @media (max-width:767px){
-    main > section.col:nth-child(2) .card{border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:0;}
-    .card.cont{margin-top:-14px;border-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:0;clip-path:inset(0 -40px -40px -40px);}
-  }
   .channel-link .ico{
     width:26px;height:26px;border-radius:8px;
     display:flex;align-items:center;justify-content:center;
@@ -503,10 +492,6 @@
       <div id="mapLink"></div>
     </div>
     <div class="card">
-      <div class="card-title"><span class="dot land"></span>네이버 부동산</div>
-      <div id="landLink"></div>
-    </div>
-    <div class="card">
       <div class="card-title"><span class="dot blog"></span>네이버 블로그</div>
       <div id="blogLink"></div>
       <div class="tree-wrap" id="blogTree"></div>
@@ -515,18 +500,16 @@
 
   <section class="col">
     <div class="card">
+      <div class="card-title"><span class="dot land"></span>네이버 부동산</div>
+      <div id="landLink"></div>
+    </div>
+    <div class="card">
       <div class="card-title"><span class="dot yt"></span>유튜브</div>
       <div id="ytLink"></div>
       <div class="tree-wrap" id="videoTree2"></div>
     </div>
   </section>
 
-  <section class="col">
-    <div class="cont-spacer" aria-hidden="true"><div class="card-title">유튜브</div><div class="channel-link"><span class="ico"></span>유튜브</div></div>
-    <div class="card cont">
-      <div class="tree-wrap" id="videoTree3"></div>
-    </div>
-  </section>
 </main>
 
 <div class="drone-wrap">
@@ -777,7 +760,7 @@
     },
     {
       "name": "도안푸르지오 디아델",
-      "col": 3,
+      "col": 2,
       "items": [
         {
           "title": "단지 총정리",
@@ -796,7 +779,7 @@
     },
     {
       "name": "도안자이 센텀리체",
-      "col": 3,
+      "col": 2,
       "items": [
         {
           "title": "1단지 총정리",
@@ -823,13 +806,13 @@
     },
     {
       "name": "The H (장대B지구)",
-      "col": 3,
+      "col": 2,
       "items": [],
       "color": "#17171B"
     },
     {
       "name": "유성하늘채 하이에르",
-      "col": 3,
+      "col": 2,
       "items": [
         {
           "title": "원거리·근거리 드론",
@@ -840,7 +823,7 @@
     },
     {
       "name": "둔산해링턴 플레이스",
-      "col": 3,
+      "col": 2,
       "items": [
         {
           "title": "원거리·근거리 드론",
@@ -860,9 +843,9 @@
   // openAll: 단지를 처음부터 펼쳐 둘지 (하위메뉴가 있는 단지는 항상 펼침)
   var KINDS = {
     blogs:  { addText:'+ 블로그 글 추가', urlPh:'블로그 글 URL',   empty:'준비중', cls:'blog', cols:[null], openAll:true, direct:true },
-    videos: { addText:'+ 영상 추가',      urlPh:'유튜브 영상 URL', empty:'준비중', cls:'yt',   cols:[2, 3], openAll:false, direct:true }
+    videos: { addText:'+ 영상 추가',      urlPh:'유튜브 영상 URL', empty:'준비중', cls:'yt',   cols:[2], openAll:false, direct:true }
   };
-  var TREE_IDS = { 'blogs-null':'blogTree', 'videos-2':'videoTree2', 'videos-3':'videoTree3' };
+  var TREE_IDS = { 'blogs-null':'blogTree', 'videos-2':'videoTree2' };
   var dataScript = document.getElementById('siteData');
   var defaultData = JSON.parse(dataScript.textContent);
   var data;
