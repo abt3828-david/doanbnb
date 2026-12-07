@@ -711,23 +711,6 @@
           ]
         },
         {
-          "name": "타입별 평면",
-          "items": [
-            {
-              "title": "59B",
-              "url": "https://youtu.be/bqelaaHlFMA"
-            },
-            {
-              "title": "84A",
-              "url": "https://youtu.be/rR6vndTKvik"
-            },
-            {
-              "title": "101A",
-              "url": "https://youtu.be/f7cY0r0YM3Q"
-            }
-          ]
-        },
-        {
           "name": "원거리·근거리 뷰",
           "items": [
             {
@@ -772,6 +755,23 @@
               "url": "https://youtu.be/Fg3tedbv2hI"
             }
           ]
+        },
+        {
+          "name": "타입별 평면",
+          "items": [
+            {
+              "title": "59B",
+              "url": "https://youtu.be/bqelaaHlFMA"
+            },
+            {
+              "title": "84A",
+              "url": "https://youtu.be/rR6vndTKvik"
+            },
+            {
+              "title": "101A",
+              "url": "https://youtu.be/f7cY0r0YM3Q"
+            }
+          ]
         }
       ]
     },
@@ -803,7 +803,7 @@
           "url": "https://youtu.be/fZe79XeVTYU"
         },
         {
-          "title": "원거리·근거리 드론",
+          "title": "원거리·근거리 뷰",
           "url": "https://youtu.be/WXNCohiSjyw"
         },
         {
@@ -860,7 +860,7 @@
   // openAll: 단지를 처음부터 펼쳐 둘지 (하위메뉴가 있는 단지는 항상 펼침)
   var KINDS = {
     blogs:  { addText:'+ 블로그 글 추가', urlPh:'블로그 글 URL',   empty:'준비중', cls:'blog', cols:[null], openAll:true, direct:true },
-    videos: { addText:'+ 영상 추가',      urlPh:'유튜브 영상 URL', empty:'준비중', cls:'yt',   cols:[2, 3], openAll:false }
+    videos: { addText:'+ 영상 추가',      urlPh:'유튜브 영상 URL', empty:'준비중', cls:'yt',   cols:[2, 3], openAll:false, direct:true }
   };
   var TREE_IDS = { 'blogs-null':'blogTree', 'videos-2':'videoTree2', 'videos-3':'videoTree3' };
   var dataScript = document.getElementById('siteData');
@@ -964,7 +964,7 @@
       if(!g.items.length && !g.subs.length){
         return '<li'+p.style+'><div class="complex-node empty">'+name+'<span class="empty-tag">'+k.empty+'</span></div></li>';
       }
-      // 블로그: 글이 하나뿐인 단지는 이름판을 누르면 바로 그 글로 연결
+      // 링크가 하나뿐인 단지는 이름판을 누르면 바로 그 글로 연결
       if(k.direct && g.items.length === 1 && !g.subs.length){
         return '<li'+p.style+'><a class="complex-node go" href="'+safeUrl(g.items[0].url)+'" target="_blank" rel="noopener">'+name+'<span class="go-arrow">›</span></a></li>';
       }
@@ -981,8 +981,8 @@
   function renderPublic(){
     var l = data.links;
     document.getElementById('mapLink').innerHTML  = channelLink(l.naverMap, 'map',  'N', '찾아오시는 길');
-    document.getElementById('landLink').innerHTML = l.naverLand ? channelLink(l.naverLand, 'land', 'N', '우리 매물 보러가기')
-      : '<div class="channel-link disabled"><span class="ico land">N</span>우리 매물 보러가기</div>';
+    document.getElementById('landLink').innerHTML = l.naverLand ? channelLink(l.naverLand, 'land', 'N', '부동산 매물보러가기')
+      : '<div class="channel-link disabled"><span class="ico land">N</span>부동산 매물보러가기</div>';
     document.getElementById('blogLink').innerHTML = channelLink(l.blog,     'blog', 'B', '블로그 바로가기');
     document.getElementById('ytLink').innerHTML   = channelLink(l.youtube,  'yt',   'Y', '유튜브 채널 바로가기');
     Object.keys(KINDS).forEach(function(kind){
