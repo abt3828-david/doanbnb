@@ -196,6 +196,9 @@
   }
   .channel-link::after{content:"›";margin-left:auto;color:#b5ad9f;font-size:18px;line-height:1;}
   .tree-wrap{margin-top:16px;}
+  .c-links{display:flex;flex-direction:column;gap:10px;}
+  .channel-link{font-weight:500;}
+  .channel-link b{font-weight:800;color:var(--navy);margin-right:-4px;}
   .channel-link .ico{
     width:26px;height:26px;border-radius:8px;
     display:flex;align-items:center;justify-content:center;
@@ -495,16 +498,11 @@
 
 <main>
   <section class="col">
-    <div class="card c-map">
-      <div class="card-title"><span class="dot map"></span>네이버지도</div>
+    <div class="card c-links">
       <div id="mapLink"></div>
-    </div>
-    <div class="card c-land">
-      <div class="card-title"><span class="dot land"></span>네이버 부동산</div>
       <div id="landLink"></div>
     </div>
     <div class="card c-blog">
-      <div class="card-title"><span class="dot blog"></span>네이버 블로그</div>
       <div id="blogLink"></div>
       <div class="tree-wrap" id="blogTree"></div>
     </div>
@@ -512,7 +510,6 @@
 
   <section class="col">
     <div class="card c-yt">
-      <div class="card-title"><span class="dot yt"></span>유튜브</div>
       <div id="ytLink"></div>
       <div class="tree-wrap" id="videoTree2"></div>
     </div>
@@ -971,11 +968,11 @@
 
   function renderPublic(){
     var l = data.links;
-    document.getElementById('mapLink').innerHTML  = channelLink(l.naverMap, 'map',  'N', '찾아오시는 길');
-    document.getElementById('landLink').innerHTML = l.naverLand ? channelLink(l.naverLand, 'land', 'N', '부동산 매물보러가기')
-      : '<div class="channel-link disabled"><span class="ico land">N</span>부동산 매물보러가기</div>';
-    document.getElementById('blogLink').innerHTML = channelLink(l.blog,     'blog', 'B', '블로그 바로가기');
-    document.getElementById('ytLink').innerHTML   = channelLink(l.youtube,  'yt',   'Y', '유튜브 채널 바로가기');
+    document.getElementById('mapLink').innerHTML  = channelLink(l.naverMap, 'map',  'N', '<b>네이버지도</b> 찾아오시는 길');
+    document.getElementById('landLink').innerHTML = l.naverLand ? channelLink(l.naverLand, 'land', 'N', '<b>네이버부동산</b> 매물보러가기')
+      : '<div class="channel-link disabled"><span class="ico land">N</span><b>네이버부동산</b> 매물보러가기</div>';
+    document.getElementById('blogLink').innerHTML = channelLink(l.blog,     'blog', 'B', '<b>네이버블로그</b> 바로가기');
+    document.getElementById('ytLink').innerHTML   = channelLink(l.youtube,  'yt',   'Y', '<b>유튜브</b> 채널 바로가기');
     Object.keys(KINDS).forEach(function(kind){
       KINDS[kind].cols.forEach(function(col){ renderTree(kind, col); });
     });
