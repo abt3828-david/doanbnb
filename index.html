@@ -1302,23 +1302,40 @@
 /* Netlify 배지(Powered by Netlify) 등 외부에서 화면 아래에 띄운 요소가 전화상담 버튼을 가리면, 버튼을 그 왼쪽으로 줄여 겹치지 않게 함 */
 (function(){
   var bar=document.querySelector('.phonebar'); if(!bar) return;
+  var KEYS=['left','right','bottom','height','margin','padding','borderRadius','display','alignItems','justifyContent','boxShadow'];
+  function reset(){ KEYS.forEach(function(k){bar.style[k]='';}); bar.classList.remove('pill'); }
+  function fixedBox(el){
+    while(el&&el!==document.body&&el!==document.documentElement){
+      if(getComputedStyle(el).position==='fixed') return el;
+      el=el.parentElement||(el.getRootNode&&el.getRootNode().host)||null;
+    }
+    return null;
+  }
   function fit(){
-    bar.style.left=''; bar.style.right=''; bar.style.margin='';
-    var b=bar.getBoundingClientRect(), minX=null;
-    if(!b.width) return;
-    var ys=[b.top+4,b.top+b.height/2,b.bottom-4];
-    for(var x=b.left+4;x<b.right;x+=12){
+    reset();
+    var b=bar.getBoundingClientRect(); if(!b.width) return;
+    var ys=[b.top+4,b.top+b.height/2,b.bottom-4], cover=null;
+    for(var x=b.left+4;x<b.right&&!cover;x+=12){
       for(var k=0;k<ys.length;k++){
         var el=document.elementFromPoint(x,ys[k]);
-        if(el&&el!==bar&&!bar.contains(el)){ if(minX===null||x<minX) minX=x; break; }
+        if(el&&el!==bar&&!bar.contains(el)){ cover=fixedBox(el)||el; break; }
       }
-      if(minX!==null) break;
     }
-    if(minX!==null&&minX-b.left>140){
-      bar.style.margin='0';
-      bar.style.left=Math.max(0,b.left)+'px';
-      bar.style.right=(window.innerWidth-minX+8)+'px';
-    }
+    if(!cover) return;
+    var r=cover.getBoundingClientRect(), W=window.innerWidth, H=window.innerHeight;
+    var side=Math.max(8,Math.round(W-r.right));          /* 배지 오른쪽 여백과 같은 왼쪽 여백 */
+    var gap=10;
+    if(r.left-gap-side<130) return;                       /* 너무 좁으면 원래 모양 유지 */
+    bar.classList.add('pill');
+    bar.style.margin='0';
+    bar.style.left=side+'px';
+    bar.style.right=Math.round(W-r.left+gap)+'px';
+    bar.style.bottom=Math.max(0,Math.round(H-r.bottom))+'px';
+    bar.style.height=Math.round(r.height)+'px';
+    bar.style.padding='0';
+    bar.style.display='flex';bar.style.alignItems='center';bar.style.justifyContent='center';
+    bar.style.borderRadius='999px';
+    bar.style.boxShadow='0 6px 18px rgba(15,34,56,.28)';
   }
   var t; function later(){clearTimeout(t);t=setTimeout(fit,120);}
   new MutationObserver(later).observe(document.body,{childList:true});
