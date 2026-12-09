@@ -185,8 +185,8 @@
   /* 모바일: 전화상담 버튼은 처음부터 왼쪽 알약 모양 (오른쪽은 Netlify 배지 자리) */
   @media(max-width:767px){
     .phonebar{
-      left:16px;right:206px;bottom:calc(20px + env(safe-area-inset-bottom,0px));
-      max-width:none;margin:0;height:42px;padding:0;
+      left:12px;right:204px;bottom:calc(20px + env(safe-area-inset-bottom,0px));
+      max-width:none;margin:0;height:42px;padding:0 12px;
       display:flex;align-items:center;justify-content:center;
       border-radius:999px;box-shadow:0 6px 18px rgba(15,34,56,.28);
       white-space:nowrap;
@@ -1315,7 +1315,15 @@
 (function(){
   var bar=document.querySelector('.phonebar'); if(!bar) return;
   var mq=window.matchMedia('(max-width:767px)');
-  function clear(){ ['left','right','bottom','height'].forEach(function(k){bar.style[k]='';}); }
+  function clear(){ ['left','right','bottom','height','fontSize'].forEach(function(k){bar.style[k]='';}); }
+  /* 글자가 알약보다 넓으면(휴대폰 글꼴 크게 설정 등) 알약 안에 들어올 때까지 글자 크기를 조금씩 줄임 */
+  function fitText(){
+    bar.style.fontSize='';
+    if(!mq.matches) return;
+    var rg=document.createRange(); rg.selectNodeContents(bar);
+    var fs=parseFloat(getComputedStyle(bar).fontSize), room=bar.clientWidth-20, n=0;
+    while(rg.getBoundingClientRect().width>room&&fs>10&&n++<30){ fs-=.5; bar.style.fontSize=fs+'px'; }
+  }
   function fixedBox(el){
     while(el&&el!==document.body&&el!==document.documentElement){
       if(getComputedStyle(el).position==='fixed') return el;
@@ -1337,16 +1345,17 @@
   }
   function fit(){
     if(!mq.matches){ clear(); return; }
-    var f=findBadge(); if(!f) return;                 /* 못 찾으면 현재 모양 유지 */
+    var f=findBadge(); if(!f){ fitText(); return; }   /* 못 찾으면 현재 모양 유지 */
     var r=f.getBoundingClientRect(), W=window.innerWidth, H=window.innerHeight;
     if(!r.width||!r.height) return;
-    var side=Math.max(16,Math.round(W-r.right)), gap=10;
-    if(r.left-gap-side<130) return;
+    var side=12, gap=8;
+    if(r.left-gap-side<110){ fitText(); return; }
     var ph=Math.min(Math.round(r.height),42);
     bar.style.left=side+'px';
     bar.style.right=Math.round(W-r.left+gap)+'px';
     bar.style.bottom=Math.max(0,Math.round(H-r.bottom+(r.height-ph)/2))+'px';
     bar.style.height=ph+'px';
+    fitText();
   }
   var t; function later(){clearTimeout(t);t=setTimeout(fit,150);}
   new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
