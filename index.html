@@ -185,7 +185,7 @@
   /* 모바일: 전화상담 버튼은 처음부터 왼쪽 알약 모양 (오른쪽은 Netlify 배지 자리) */
   @media(max-width:767px){
     .phonebar{
-      left:10px;right:190px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+      left:10px;right:190px;bottom:calc(11px + env(safe-area-inset-bottom,0px));
       max-width:none;margin:0;height:38px;padding:0 8px;
       display:flex;align-items:center;justify-content:center;
       border-radius:999px;box-shadow:0 6px 18px rgba(15,34,56,.28);
@@ -1327,6 +1327,43 @@
     if(!mq.matches) return;
     shrink(10);
   }
+  /* Netlify 배지를 8px 아래로 내리고, 전화상담 알약과 가운데 높이를 맞춤 */
+  function fixedBox(el){
+    while(el&&el!==document.body&&el!==document.documentElement){
+      if(getComputedStyle(el).position==='fixed') return el;
+      el=el.parentElement||(el.getRootNode&&el.getRootNode().host)||null;
+    }
+    return null;
+  }
+  function findBadge(){
+    var W=window.innerWidth,H=window.innerHeight;
+    for(var y=H-6;y>H-100;y-=8){
+      for(var x=W-10;x>W*0.45;x-=10){
+        var el=document.elementFromPoint(x,y);
+        if(!el||el===bar||bar.contains(el)) continue;
+        var f=fixedBox(el);
+        if(f&&f!==bar&&f.id!=='toast'&&!f.closest('.overlay')&&!f.classList.contains('overlay')) return f;
+      }
+    }
+    return null;
+  }
+  function placeBadge(){
+    if(!mq.matches) return;
+    var f=findBadge(); if(!f) return;
+    if(!f.hasAttribute('data-db-moved')){
+      var b=parseFloat(getComputedStyle(f).bottom);
+      if(!isNaN(b)) f.style.setProperty('bottom',Math.max(0,b-8)+'px','important');
+      f.setAttribute('data-db-moved','');
+    }
+    var r=f.getBoundingClientRect(); if(!r.height) return;
+    var cy=window.innerHeight-(r.top+r.bottom)/2;          /* 배지 가운데의 바닥으로부터 높이 */
+    var nb=Math.round(cy-bar.offsetHeight/2);
+    if(nb>=0&&nb<80) bar.style.bottom=nb+'px';
+  }
+  var bt; function laterBadge(){clearTimeout(bt);bt=setTimeout(placeBadge,100);}
+  new MutationObserver(laterBadge).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('resize',laterBadge);
+  var bn=0, biv=setInterval(function(){ placeBadge(); if(++bn>=30) clearInterval(biv); },1000);
   fitText();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitText);
   var t; function later(){clearTimeout(t);t=setTimeout(fitText,150);}
