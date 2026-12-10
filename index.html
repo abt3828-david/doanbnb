@@ -193,6 +193,9 @@
     }
   }
 
+  .phonebar{transition:opacity .25s ease;}
+  html.pb-wait .phonebar{opacity:0;pointer-events:none;}
+
   /* ---- channel link button ---- */
   .channel-link{
     display:flex;align-items:center;gap:10px;
@@ -498,6 +501,9 @@
   }
   .toast.show{opacity:1;}
 </style>
+<script>
+if(window.matchMedia&&matchMedia('(max-width:767px)').matches){document.documentElement.classList.add('pb-wait');setTimeout(function(){document.documentElement.classList.remove('pb-wait');},2500);}
+</script>
 </head>
 <body>
 
@@ -1320,7 +1326,7 @@
 </script>
 
 <script>
-/* 모바일 전화상담 알약: 위치·크기는 CSS로 처음부터 고정(오른쪽 190px은 Netlify 배지 자리)해서 접속 순간 크기가 바뀌지 않게 함.
+/* 모바일 전화상담 알약: 배지 크기는 브라우저마다 달라서, 배지가 자리 잡을 때까지(최대 2.5초) 알약을 숨겼다가 배지 바로 왼쪽 폭으로 맞춰 보여줌.
    글자가 알약보다 넓으면(휴대폰 글꼴 크게 설정 등) 글자 크기만 줄여서 "전화상담하기"가 항상 다 보이게 함 */
 (function(){
   var bar=document.querySelector('.phonebar'); if(!bar) return;
@@ -1357,22 +1363,32 @@
     }
     return null;
   }
+  var last='', stable=0;
+  function show(){ document.documentElement.classList.remove('pb-wait'); }
   function placeBadge(){
-    if(!mq.matches) return;
+    if(!mq.matches){ show(); return; }
     var f=findBadge(); if(!f) return;
     if(!f.hasAttribute('data-db-moved')){
       var b=parseFloat(getComputedStyle(f).bottom);
       if(!isNaN(b)) f.style.setProperty('bottom',Math.max(0,b-8)+'px','important');
       f.setAttribute('data-db-moved','');
     }
-    var r=f.getBoundingClientRect(); if(!r.height) return;
-    var cy=window.innerHeight-(r.top+r.bottom)/2;          /* 배지 가운데의 바닥으로부터 높이 */
+    var r=f.getBoundingClientRect(); if(!r.height||!r.width) return;
+    var key=Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width);
+    if(key!==last){ last=key; stable=0; setTimeout(placeBadge,150); return; }   /* 배지가 나타나는 중이면 멈출 때까지 기다림 */
+    if(++stable>1) return;
+    var W=window.innerWidth, H=window.innerHeight;
+    var right=Math.round(W-r.left+6);                          /* 배지 바로 왼쪽까지만 */
+    if(W-10-right>=90) bar.style.right=right+'px';
+    var cy=H-(r.top+r.bottom)/2;                               /* 배지 가운데의 바닥으로부터 높이 */
     var nb=Math.round(cy-bar.offsetHeight/2);
     if(nb>=0&&nb<80) bar.style.bottom=nb+'px';
+    fitText();
+    show();
   }
   var bt; function laterBadge(){clearTimeout(bt);bt=setTimeout(placeBadge,100);}
   new MutationObserver(laterBadge).observe(document.documentElement,{childList:true,subtree:true});
-  window.addEventListener('resize',laterBadge);
+  window.addEventListener('resize',function(){ last=''; laterBadge(); });
   var bn=0, biv=setInterval(function(){ placeBadge(); if(++bn>=30) clearInterval(biv); },1000);
   fitText();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitText);
